@@ -48,7 +48,7 @@ Network).
 
 ![Inspeção do formulário de login do DVWA](images/04-dvwa-form.png)
 
-### Ataque
+### 
 
 Com Medusa (módulo `web-form`):
 
@@ -59,23 +59,13 @@ medusa -h 192.168.56.XXX -U wordlists/users.txt -P wordlists/passwords.txt \
   -T 4
 ```
 
-Ou, quando o DVWA exige renovação do token CSRF a cada tentativa, com o
-script auxiliar em Python:
-
-```bash
-python3 scripts/dvwa_bruteforce.py --host 192.168.56.XXX --user admin --wordlist wordlists/passwords.txt
-```
-
 ![Execução do ataque contra o formulário do DVWA](images/05-dvwa-attack.png)
 
-### Validação
-
-![Login no DVWA com a credencial encontrada](images/06-dvwa-login.png)
 
 ### Resultado
 
-- Credencial encontrada: `USUARIO:SENHA` *(preencher)*
-- Nível de segurança do DVWA testado: *(Low / Medium / High)*
+- 
+- 
 
 ### Mitigação recomendada
 
@@ -88,12 +78,9 @@ python3 scripts/dvwa_bruteforce.py --host 192.168.56.XXX --user admin --wordlist
 ## Conclusão
 
 Este laboratório permitiu exercitar, de forma controlada e isolada, os
-principais vetores de ataque de força bruta (FTP, formulário web e SMB),
-reforçando tanto a perspectiva ofensiva (reconhecimento com Nmap e uso do
-Medusa) quanto a defensiva (políticas de bloqueio, MFA, monitoramento e
-hardening de serviços). O exercício contribuiu para consolidar
-conhecimentos práticos em segurança de redes, complementando a atuação
-em suporte técnico com uma base mais sólida em testes de intrusão.
+principais vetores de ataque de ransomware, mostrando como um simples script executado pode comprometer
+a integridade de dados. O exercício contribuiu para a consolidação de
+conhecimentos práticos em ataques de ransomware, e o que podemos fazer para evitar tais ataques.
 
 ## Licença e uso responsável
 
