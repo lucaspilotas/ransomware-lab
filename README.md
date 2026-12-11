@@ -1,97 +1,47 @@
-# Lab de Pentest: Força Bruta com Medusa (Kali Linux + Metasploitable 2 + DVWA)
+# Lab de Ransomware - Criação de script em python que criptografa e descriptografa arquivos
 
-Laboratório prático de segurança ofensiva, montado em VirtualBox com rede
-isolada (Host-only), simulando três cenários de ataque de força bruta
-contra serviços e aplicações propositalmente vulneráveis. O projeto inclui
-reconhecimento, execução dos ataques, validação do acesso obtido e
-recomendações de mitigação para cada cenário.
-
-> ⚠️ **Aviso:** este laboratório foi executado exclusivamente em ambiente
-> isolado (rede host-only, sem acesso à internet durante os testes),
-> contra máquinas intencionalmente vulneráveis (Metasploitable 2 e DVWA).
-> As técnicas aqui descritas nunca devem ser aplicadas contra sistemas
-> reais sem autorização explícita.
+Laboratório prático de segurança ofensiva, montado em VirtualBox, simulando a execução de um script ransomware em python que criptografa, descriptografa e envia uma mensagem de cobrança.
 
 ## Objetivo
 
 Implementar, documentar e compartilhar um projeto prático utilizando Kali
-Linux e a ferramenta Medusa, em conjunto com ambientes vulneráveis
-(Metasploitable 2 e DVWA), para simular cenários de ataque de força bruta
-e exercitar medidas de prevenção.
-
-## Estrutura do repositório
-
-```
-.
-├── README.md
-├── wordlists/
-│   ├── users.txt            # usuários de teste
-│   ├── passwords.txt        # senhas de teste (força bruta)
-│   └── spray_passwords.txt  # senhas comuns (password spraying)
-├── scripts/
-│   ├── dvwa_bruteforce.py   # força bruta no DVWA com suporte a token CSRF
-│   └── smb_spray.sh         # automação do password spraying em SMB
-└── images/                  # capturas de tela do laboratório
-```
+Linux e script python, para simular cenários de ataque de ramsonware.
 
 ## Ambiente de testes
 
-| VM | Função | IP |
+| VM | Função |
 |---|---|---|
-| Kali Linux (usuário `lxavier`) | Máquina atacante | `192.168.56.101` |
-| Metasploitable 2 | Alvo vulnerável (FTP, SMB, DVWA) | `192.168.56.XXX` *(preencher com o IP real)* |
+| Kali Linux (usuário `lxavier`) | Máquina atacante
 
-- Ambas as VMs configuradas apenas com **Adapter 1 em modo Host-only**
-  (VirtualBox Host-Only Ethernet Adapter), sem pastas compartilhadas,
-  clipboard, drag-and-drop, USB ou porta serial habilitados.
-- O NAT (Adapter 2) no Kali foi usado apenas temporariamente, para
-  instalar o DVWA e suas dependências (Apache, MariaDB, PHP), e
-  desativado antes da execução dos ataques — mantendo o laboratório
-  isolado durante os testes.
-- Conectividade validada com `ping` entre as VMs antes de iniciar.
+## Cenário 1 — Executando o script e criptografando os dados
 
-## Cenário 1 — Força bruta em FTP (vsftpd)
+### Arquivos
 
-### Reconhecimento
+![Criação dos arquivos.txt](creation_test_files.png)
 
-```bash
-nmap -p 21 -sV 192.168.56.XXX
-```
+### Implementação do código python (ransomware)
 
-![Reconhecimento do serviço FTP](images/01-ftp-nmap.png)
+![Código ransomware python](ransomware_code.png)
 
-### Ataque com Medusa
+### Output do terminal, mostrando que o código foi executado com sucesso
 
-```bash
-medusa -h 192.168.56.XXX -U wordlists/users.txt -P wordlists/passwords.txt -M ftp -t 4
-```
-
-![Execução do Medusa contra o FTP](images/02-ftp-medusa.png)
-
-### Validação do acesso
-
-```bash
-ftp 192.168.56.XXX
-```
-
-![Login FTP validado com a credencial encontrada](images/03-ftp-login.png)
+![Código executado com sucesso](ransomware_executed.png)
 
 ### Resultado
 
-- Credencial encontrada: `USUARIO:SENHA` *(preencher)*
-- Tempo aproximado de execução: *(preencher)*
+- Arquivos foram criptografados com sucesso.
+- Chave de recuperação também criada com sucesso.
+- Mensagem de cobrança em formato .txt também criada com sucesso.
+- Tempo aproximado de execução: Instantâneo.
 
-### Mitigação recomendada
+![Arquivos criptografados](encrypted_file.png)
+![Chave de recuperação](crypto_key.png)
+![Mensagem de cobrança](ransom_message.png)
 
-- Desabilitar login anônimo e remover usuários padrão de teste.
-- Implementar bloqueio de conta após N tentativas falhas (ex.: `fail2ban`).
-- Substituir FTP por SFTP/FTPS com autenticação baseada em certificados.
-- Monitorar e alertar sobre múltiplas tentativas de login falhas
-  (`/var/log/vsftpd.log`).
 
-## Cenário 2 — Automação de tentativas em formulário web (DVWA)
+## Cenário 2 — Descriptografando os arquivos afetados
 
-### Reconhecimento do formulário
+### 
 
 Identificação dos campos do formulário de login (`username`, `password`,
 `Login`) e do token CSRF (`user_token`) via DevTools do navegador (F12 >
@@ -130,54 +80,11 @@ python3 scripts/dvwa_bruteforce.py --host 192.168.56.XXX --user admin --wordlist
 
 ### Mitigação recomendada
 
-- Implementar CAPTCHA após algumas tentativas falhas.
-- Rate limiting por IP/usuário (ex.: ModSecurity ou middleware da aplicação).
-- Bloqueio temporário de conta após tentativas consecutivas.
-- Autenticação multifator (MFA).
-- Garantir que tokens CSRF realmente invalidem sessões antigas a cada uso.
-
-## Cenário 3 — Password spraying em SMB com enumeração de usuários
-
-### Enumeração de usuários
-
-```bash
-nmap -p 139,445 --script smb-enum-users 192.168.56.XXX
-enum4linux -U 192.168.56.XXX
-```
-
-![Enumeração de usuários via SMB](images/07-smb-enum.png)
-
-### Password spraying
-
-Diferente do brute force tradicional (muitas senhas por usuário), o
-password spraying testa poucas senhas comuns contra muitos usuários,
-reduzindo o risco de bloqueio de conta:
-
-```bash
-./scripts/smb_spray.sh 192.168.56.XXX wordlists/users.txt wordlists/spray_passwords.txt 30
-```
-
-![Execução do password spraying contra o SMB](images/08-smb-spray.png)
-
-### Validação
-
-```bash
-smbclient -L //192.168.56.XXX -U usuario_encontrado%senha_encontrada
-```
-
-![Acesso validado via SMB](images/09-smb-access.png)
-
-### Resultado
-
-- Credencial encontrada: `USUARIO:SENHA` *(preencher)*
-
-### Mitigação recomendada
-
-- Política de bloqueio de conta (lockout threshold) com janela de observação.
-- Desabilitar SMBv1 e enumeração anônima (`restrict anonymous`).
-- Monitoramento de eventos de autenticação (SIEM) para detectar padrões de
-  spraying (muitos usuários, poucas senhas, curto intervalo entre tentativas).
-- Políticas de senha forte combinadas com MFA quando possível.
+- Remoção de privilégios de administrador local, usuários comuns não devem usar tais contas para tarefas diárias.
+- Restringir o acesso à área de trabalho remota (Remote Desktop Protocol): Não permitir que as portas RDP estejam expostas à Internet. Exigir uso de VPN com MFA (autenticação multi fatores).
+- Segmentação de rede: Dividir a rede em subnets para evitar que o malware possa acessar áreas críticas.
+- Desativar macros (Excel ou Word): Bloquear execução de macros em documentos do Word e Excel, pois esta é uma das principais portas de entrada via e-mails de phishing.
+- Restringir ferramentas de script: Limitar uso do PowerShell, Prompt de Comando (CMD), entre outros.
 
 ## Conclusão
 
