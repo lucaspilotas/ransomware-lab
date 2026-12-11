@@ -1,11 +1,11 @@
-# Lab de Ransomware - Criação de script em python que criptografa e descriptografa arquivos
+# Lab de Ransomware e Keylogger - Criação de script em python que criptografa e descriptografa arquivos, além da criação e utilização de keylogger
 
-Laboratório prático de segurança ofensiva, montado em VirtualBox, simulando a execução de um script ransomware em python que criptografa, descriptografa e envia uma mensagem de cobrança.
+Laboratório prático de segurança ofensiva, montado em VirtualBox, simulando a execução de um script ransomware em python que criptografa, descriptografa e envia uma mensagem de cobrança. Demonstração também do uso de keylogger, programando a captura de teclas em arquivo .txt, tornando-o mais furtivo.
 
 ## Objetivo
 
 Implementar, documentar e compartilhar um projeto prático utilizando Kali
-Linux e script python, para simular cenários de ataque de ramsonware.
+Linux e scripts python, para simular cenários de ataque de ramsonware e captura de teclas (key logger).
 
 ## Ambiente de testes
 
@@ -78,9 +78,9 @@ medusa -h 192.168.56.XXX -U wordlists/users.txt -P wordlists/passwords.txt \
 ## Conclusão
 
 Este laboratório permitiu exercitar, de forma controlada e isolada, os
-principais vetores de ataque de ransomware, mostrando como um simples script executado pode comprometer
-a integridade de dados. O exercício contribuiu para a consolidação de
-conhecimentos práticos em ataques de ransomware, e o que podemos fazer para evitar tais ataques.
+principais vetores de ataque de ransomware e keylogger, mostrando como simples scripts executados pode comprometer
+a integridade de dados e também a segurança de informações digitadas. O exercício contribuiu para a consolidação de
+conhecimentos práticos em ataques cibernéticos, e o que podemos fazer para evitar tais ataques.
 
 ## Licença e uso responsável
 
