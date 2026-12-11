@@ -5,7 +5,7 @@ Laboratório prático de segurança ofensiva, montado em VirtualBox, simulando a
 ## Objetivo
 
 Implementar, documentar e compartilhar um projeto prático utilizando Kali
-Linux e scripts python, para simular cenários de ataque de ramsonware e captura de teclas (key logger).
+Linux e scripts python, para simular cenários de ataque de ransomware e captura de teclas (key logger).
 
 ## Ambiente de testes
 
