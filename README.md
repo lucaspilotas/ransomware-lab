@@ -1,6 +1,6 @@
 # Lab de Ransomware e Keylogger - Criação de script em python que criptografa e descriptografa arquivos, além da criação e utilização de keylogger
 
-Laboratório prático de segurança ofensiva, montado em VirtualBox, simulando a execução de um script ransomware em python que criptografa, descriptografa e envia uma mensagem de cobrança. Demonstração também do uso de keylogger, programando a captura de teclas em arquivo .txt, tornando-o mais furtivo.
+Laboratório prático de segurança ofensiva, montado em VirtualBox, simulando a execução de um script ransomware em python que criptografa, descriptografa e envia uma mensagem de cobrança. Demonstração também do uso de keylogger, programando a captura de teclas em arquivo .txt, e também tornando a execução do script mais furtiva.
 
 ## Objetivo
 
