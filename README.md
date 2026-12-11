@@ -9,9 +9,8 @@ Linux e script python, para simular cenários de ataque de ramsonware.
 
 ## Ambiente de testes
 
-| VM | Função |
-|---|---|---|
-| Kali Linux (usuário `lxavier`) | Máquina atacante
+| VM         | Usuário
+| Kali Linux | lxavier
 
 ## Cenário 1 — Executando o script e criptografando os dados
 
