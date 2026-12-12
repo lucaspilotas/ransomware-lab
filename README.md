@@ -65,8 +65,24 @@ Linux e scripts python, para simular cenários de ataque de ransomware e captura
 
 ### Implementação do código python (keylogger)
 
+![Código keylogger python](keylogger_code.png)
 
-  
+
+### Testes feitos após execução do script keylogger, mostrando o arquivo de texto para teste, e os logs do keylogger armazenados em log.txt
+
+![texto_de_exemplo](example_test.png)
+![logs_do_keylogger](keylogger_logs.png)
+
+### Renomeando o script para .pyw, para que o mesmo seja executado sem a abertura de CLI, tornando-o mais furtivo
+
+![renomeando script](script_rename_pyw.png)
+
+### Mitigação recomendada
+
+- Manter soluções de segurança atualizadas para detectar comportamentos suspeitos.
+- Novamente, utilizar do princípio do menor privilégio, assim dificultando a instalação de malwares.
+- Atenção para táticas envolvendo engenharia social, como o phishing. Evitar abrir anexos desconhecidos, abrir emails de domínios não reconhecidos.
+- Numa perspectiva mais voltada para redes de computadores, configurar os firewalls para bloquear saída de tráfego não autorizado, assim impedindo que o keylogger envie os dados para o atacante.
 
 ## Conclusão
 
