@@ -40,32 +40,18 @@ Linux e scripts python, para simular cenários de ataque de ransomware e captura
 
 ## Cenário 2 — Descriptografando os arquivos afetados
 
-### 
+### Execucação do código de descriptografia
 
-Identificação dos campos do formulário de login (`username`, `password`,
-`Login`) e do token CSRF (`user_token`) via DevTools do navegador (F12 >
-Network).
+![Execucação do código de descriptografia](decrypt_code.png)
 
-![Inspeção do formulário de login do DVWA](images/04-dvwa-form.png)
+### Saída do terminal mostrando a execução do script
 
-### 
-
-Com Medusa (módulo `web-form`):
-
-```bash
-medusa -h 192.168.56.XXX -U wordlists/users.txt -P wordlists/passwords.txt \
-  -M web-form \
-  -m FORM:"/dvwa/login.php:username=^USER^&password=^PASS^&Login=Login:F=Login failed" \
-  -T 4
-```
-
-![Execução do ataque contra o formulário do DVWA](images/05-dvwa-attack.png)
-
+![Saída do terminal mostrando a execução do script](decrypter_executed.png)
 
 ### Resultado
 
-- 
-- 
+- Ambos arquivos criptografados foram restaurados com êxito.
+- Tempo aproximado de execução: Instantâneo.
 
 ### Mitigação recomendada
 
@@ -74,6 +60,13 @@ medusa -h 192.168.56.XXX -U wordlists/users.txt -P wordlists/passwords.txt \
 - Segmentação de rede: Dividir a rede em subnets para evitar que o malware possa acessar áreas críticas.
 - Desativar macros (Excel ou Word): Bloquear execução de macros em documentos do Word e Excel, pois esta é uma das principais portas de entrada via e-mails de phishing.
 - Restringir ferramentas de script: Limitar uso do PowerShell, Prompt de Comando (CMD), entre outros.
+
+## Cenário 3 — Implementação e funcionamento de keylogger
+
+
+
+
+  
 
 ## Conclusão
 
